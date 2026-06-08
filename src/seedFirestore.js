@@ -5,7 +5,7 @@
  *
  * Or call seedAll() from a temporary button in your app.
  */
-import { db } from './firebase';
+import { db } from './lib/firebaseClient';
 import { collection, getDocs, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const defaultPosts = [

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/pages/*": ["./src/certification-pages/*"],
+      "@/app/*": ["./app/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.js", "src/**/*.jsx", "app/**/*.js", "app/**/*.jsx"],
+  "exclude": ["node_modules"]
+}

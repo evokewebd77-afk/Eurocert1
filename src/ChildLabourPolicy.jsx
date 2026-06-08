@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 export default function ChildLabourPolicy() {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -17,7 +18,7 @@ export default function ChildLabourPolicy() {
       {/* ── Hero ── */}
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-[#030a16]">
         <div className="absolute inset-0 z-0">
-          <img src="/p0.png" className="absolute inset-0 w-full h-full object-cover" alt="" />
+          <img src="/p0.png" className="absolute inset-0 w-full h-full object-cover" alt="Child labour policy and ethical compliance commitment banner" />
           <div className="absolute inset-0 bg-[#030a16]/75"></div>
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,168,67,0.08)_0%,transparent_60%)]"></div>
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(19,62,124,0.15)_0%,transparent_50%)]"></div>
@@ -31,7 +32,7 @@ export default function ChildLabourPolicy() {
             Child Labour <span className="text-eurogold-400">Policy</span>
           </h1>
           <div className="flex items-center justify-center gap-2 text-white/40 text-sm heading-font mt-4">
-            <Link to="/" className="hover:text-eurogold-400 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-eurogold-400 transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white/70">Child Labour Policy</span>
           </div>
@@ -203,7 +204,7 @@ export default function ChildLabourPolicy() {
             <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
               If you have any questions about our Child Labour Policy or would like to report a concern, please reach out to us.
             </p>
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
               Chat With Us <i className="fas fa-comments text-[9px]"></i>
             </Link>
           </div>

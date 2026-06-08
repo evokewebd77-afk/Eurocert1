@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState, useRef } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { addContact } from './hooks/useContacts'
+import { sendToSheet } from './utils/sendToSheet'
 
 const steps = [
   { step: '01', title: 'Submit Grievance', desc: 'Use the form below or email us with details of your concern. All submissions are treated confidentially.' },
@@ -50,20 +53,25 @@ export default function Grievance() {
       let attachmentData = ''
       let fileName = ''
 
+      const maxAttachmentBytes = 4 * 1024 * 1024 // ~4 MB; Sheet script reads full body via e.postData.contents (e.parameter truncates)
       if (evidence) {
-        if (evidence.size > 512000) {
-          setError('File too large (max 500 KB). Submitting without attachment.')
-        } else {
-          try {
-            attachmentData = await readFileAsBase64(evidence)
-            fileName = evidence.name
-          } catch (err) {
-            console.error('File read failed:', err)
-          }
+        if (evidence.size > maxAttachmentBytes) {
+          setUploading(false)
+          setError('File too large (max 4 MB). Choose a smaller file or submit without an attachment.')
+          return
+        }
+        try {
+          attachmentData = await readFileAsBase64(evidence)
+          fileName = evidence.name
+        } catch (err) {
+          console.error('File read failed:', err)
+          setUploading(false)
+          setError('Could not read the file. Try another format or smaller file.')
+          return
         }
       }
 
-      await addContact({
+      const basePayload = {
         name: formData.anonymous ? 'Anonymous' : formData.name,
         email: formData.anonymous ? '' : formData.email,
         phone: formData.anonymous ? '' : formData.phone,
@@ -71,6 +79,15 @@ export default function Grievance() {
         message: formData.description,
         anonymous: formData.anonymous,
         source: 'Grievance',
+        ...(fileName ? { attachmentName: fileName } : {}),
+      }
+
+      // Firestore field limit ~1 MiB — never store base64 attachmentUrl in Firestore
+      await addContact(basePayload)
+
+      // Full payload (with base64) only for Apps Script → Drive file + attachmentLink column
+      await sendToSheet('Grievance', {
+        ...basePayload,
         attachmentUrl: attachmentData,
         attachmentName: fileName,
       })
@@ -207,7 +224,10 @@ export default function Grievance() {
                     </div>
                     <div>
                       <h5 className="heading-font text-[10px] font-bold text-white uppercase tracking-widest mb-1">Email</h5>
-                      <a href="mailto:info@eurocert.in" className="text-white/50 text-sm hover:text-eurogold-400 transition-colors">info@eurocert.in</a>
+                      <div className="space-y-2">
+                        <a href="mailto:eurocert.mv@gmail.com" className="block text-white/50 text-sm hover:text-eurogold-400 transition-colors">eurocert.mv@gmail.com</a>
+                        <a href="mailto:info@eurocert.in" className="block text-white/50 text-sm hover:text-eurogold-400 transition-colors">info@eurocert.in</a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -290,7 +310,7 @@ export default function Grievance() {
                           <select
                             value={formData.category}
                             onChange={e => setFormData({ ...formData, category: e.target.value })}
-                            className="form-input appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%239CA3AF%22%20d%3D%22M2%204l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[center_right_1rem]"
+                            className="form-input form-select-chevron"
                           >
                             {reportCategories.map(cat => (
                               <option key={cat} value={cat}>{cat}</option>

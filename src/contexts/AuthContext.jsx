@@ -1,5 +1,7 @@
+'use client'
+
 import { createContext, useContext, useState, useEffect } from 'react';
-import { auth } from '../firebase';
+import { auth } from '@/lib/firebaseClient';
 import {
   signInWithEmailAndPassword,
   signOut,
@@ -48,7 +50,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={value}>
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 }

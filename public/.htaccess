@@ -1,0 +1,229 @@
+# Eurocert — Apache 2.4 (Debian-safe)
+# 1) WordPress old URLs → mod_alias RedirectMatch (first match wins — specific rules before broad).
+# 2) Optional: map /path → path.html when that file exists (flat exports).
+# Upload to public_html. Requires: AllowOverride + mod_rewrite + mod_alias.
+
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_alias.c>
+  # ── Dated WP posts → /post/* (before generic rules) ──
+  RedirectMatch 301 ^/2016/11/become-our-associate/?$ /post/become-associate/
+  RedirectMatch 301 ^/2017/02/sa-8000-certification/?$ /post/sa-8000-certification/
+  RedirectMatch 301 ^/2019/11/sedex-self-assessment/?$ /post/sedex-self-assessment/
+  RedirectMatch 301 ^/2019/12/c-tpat-compliance-vs-c-tpat-validation/?$ /post/ctpat-compliance-vs-validation/
+  RedirectMatch 301 ^/2019/12/c-tpat-the-new-minimum-security-criteria-from-cbp-for-manufacturers-and-exports/?$ /post/ctpat-minimum-security-criteria/
+  RedirectMatch 301 ^/2023/08/slcp-certification-slcp-eurocert-asia/?$ /post/slcp-certification/
+
+  # ── Tag archives ──
+  RedirectMatch 301 ^/tag/slcp/?$ /social-audits/slcp/
+  RedirectMatch 301 ^/tag/slcp-certification-in-india/?$ /post/slcp-certification/
+
+  # ── Bulk: city / regional landing pages → main service pages ──
+  RedirectMatch 301 ^/sedex-audit-smeta-audit-in-[a-z0-9-]+/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/sa-8000-certification-in-[a-z0-9-]+/?$ /social-audits/sa-8000/
+
+  # ── Your table: explicit old → new ──
+  RedirectMatch 301 ^/privacypolicy/?$ /privacy-policy/
+  RedirectMatch 301 ^/ifs/?$ /food-certification/ifs/
+  RedirectMatch 301 ^/mlc/?$ /social-audits/mlc/
+  RedirectMatch 301 ^/globalgap/?$ /food-certification/globalgap/
+  RedirectMatch 301 ^/slcp/?$ /social-audits/slcp/
+  RedirectMatch 301 ^/ctpat/?$ /social-audits/ctpat/
+  RedirectMatch 301 ^/rjc/?$ /social-audits/rjc/
+  RedirectMatch 301 ^/our-associates/?$ /post/become-associate/
+  RedirectMatch 301 ^/child-labour/?$ /child-labour-policy/
+  RedirectMatch 301 ^/haccp-2/?$ /food-certification/haccp/
+  RedirectMatch 301 ^/atex-certification/?$ /atex/
+  RedirectMatch 301 ^/non-gmo/?$ /food-certification/non-gmo-products/
+  RedirectMatch 301 ^/ngo-list/?$ /social-audits/ngo-list/
+  RedirectMatch 301 ^/sedex-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/sedex-certification/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/smeta-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/pressure-equipment/?$ /pi-mark/
+  RedirectMatch 301 ^/gmp-certification/?$ /food-certification/
+  RedirectMatch 301 ^/carbon-footprint/?$ /sustainability/carbon-footprint/
+  RedirectMatch 301 ^/fostac-training/?$ /food-certification/fostac/
+  RedirectMatch 301 ^/fostac-training-2/?$ /food-certification/fostac/
+  RedirectMatch 301 ^/ped-certificate/?$ /ped/
+  RedirectMatch 301 ^/ped-spv-tped/?$ /ped/
+  RedirectMatch 301 ^/iso-45001-certificate/?$ /management-system/iso-45001/
+  RedirectMatch 301 ^/ce-marking-machinery/?$ /machinery/
+  RedirectMatch 301 ^/sa-8000-certificate/?$ /social-audits/sa-8000/
+  RedirectMatch 301 ^/iso-27001-certificate/?$ /management-system/iso-27001/
+  RedirectMatch 301 ^/iso-27017-certificate/?$ /management-system/iso-27017/
+  RedirectMatch 301 ^/iso-9001-certificate/?$ /management-system/iso-9001/
+  RedirectMatch 301 ^/aluminium-stewardship-initiative/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/smeta-audit-faq/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/fssc-22000-certification/?$ /food-certification/fssc-22000/
+  RedirectMatch 301 ^/iso-22000-certification/?$ /food-certification/iso-22000/
+  RedirectMatch 301 ^/iso-50001-certificate/?$ /management-system/iso-50001/
+  RedirectMatch 301 ^/en-1090-certification/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/sedex-audit-cost/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/ce-certification-lifts/?$ /lifts/
+  RedirectMatch 301 ^/iso-3834-certification/?$ /management-system/iso-3834/
+  RedirectMatch 301 ^/iso-14001-certificate/?$ /management-system/iso-14001/
+
+  # ── Table rows with no new URL: map to closest live page (not contact) ──
+  RedirectMatch 301 ^/rmiresponsible-minerals-initiative/?$ /social-audits/rmi/
+  RedirectMatch 301 ^/ce-marking-for-cement/?$ /cement/
+  RedirectMatch 301 ^/buyers-use-sedex-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/icoca-iso-18788-certification/?$ /management-system/iso-18788/
+  RedirectMatch 301 ^/sa8000-certification-in-india/?$ /social-audits/sa-8000/
+  RedirectMatch 301 ^/code-of-conduct-audits/?$ /social-audits/code-of-conduct/
+  RedirectMatch 301 ^/process-for-handling-appeals/?$ /food-certification/iso-22000/appeals/
+  RedirectMatch 301 ^/welder-qualifications-testing-procedure/?$ /welder-qualifications/
+  RedirectMatch 301 ^/ce-certificate-construction-products/?$ /construction-products/
+  RedirectMatch 301 ^/sedex-audit-cost-and-benefits/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/major-pillars-for-sedex-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/what-you-can-expect-in-a-sedex-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/how-to-get-sa-8000-certificate/?$ /social-audits/sa-8000/
+  RedirectMatch 301 ^/sedex-approved-auditor-smeta-sedex-audit/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/what-is-new-in-smeta-version-6-1/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/major-differences-smeta-5-0-new-smeta-6-0-audits/?$ /social-audits/sedex/
+  RedirectMatch 301 ^/wrap-worldwide-responsible-accredited-production/?$ /social-audits/wrap/
+  RedirectMatch 301 ^/fssc-22000-v-6-transition/?$ /fssc-v6-transition/
+  RedirectMatch 301 ^/rohs-certification-restriction-of-hazardous-substance/?$ /rohs/
+  RedirectMatch 301 ^/en-15085-railway-vehicles-welding-certification/?$ /railway/
+  RedirectMatch 301 ^/welding-processes-and-techniques-for-railway-vehicles/?$ /railway/
+  RedirectMatch 301 ^/ctpat-iso-28000-audit-exchange-platform/?$ /social-audits/ctpat/
+  RedirectMatch 301 ^/procedure-for-use-of-certification-and-marks/?$ /food-certification/iso-22000/certification-marks/
+  RedirectMatch 301 ^/process-for-certificate-issue-suspension-and-withdrawal/?$ /food-certification/iso-22000/process-certificate/
+  RedirectMatch 301 ^/policy-for-suspending-withdrawing-or-reducing-the-scope-of-certification/?$ /food-certification/iso-22000/suspension-policy/
+  RedirectMatch 301 ^/environmental-product-declaration-iso-14020/?$ /sustainability/certifications/
+
+  # ── Long-tail CE / machinery blog slugs → hub pages ──
+  RedirectMatch 301 ^/ce-mark-certification-motors/?$ /machinery/
+  RedirectMatch 301 ^/ce-mark-certification-cranes/?$ /machinery/
+  RedirectMatch 301 ^/ce-mark-certification-pumps/?$ /machinery/
+  RedirectMatch 301 ^/ce-mark-certification-slings/?$ /machinery/
+  RedirectMatch 301 ^/ce-certificate-sewing-machine/?$ /machinery/
+  RedirectMatch 301 ^/ce-certificate-hydraulic-machinery/?$ /machinery/
+  RedirectMatch 301 ^/ce-certificate-for-spray-guns/?$ /machinery/
+  RedirectMatch 301 ^/ce-certificate-food-processing-machinery/?$ /machinery/
+  RedirectMatch 301 ^/ce-certificate-for-building-construction-machinery/?$ /construction-products/
+  RedirectMatch 301 ^/ce-mark-certification-for-conveyor-belts/?$ /machinery/
+  RedirectMatch 301 ^/ce-mark-certification-control-panels/?$ /lvd-emc/
+  RedirectMatch 301 ^/ce-mark-certification-low-voltage-switchgear-and-controlgear/?$ /lvd-emc/
+  RedirectMatch 301 ^/ce-certificate-for-machines-using-high-voltage/?$ /lvd-emc/
+  RedirectMatch 301 ^/ce-mark-certificate-for-lifting-equipments/?$ /lifts/
+  RedirectMatch 301 ^/ce-mark-certification-agricultural-forestery-machines/?$ /machinery/
+  RedirectMatch 301 ^/all-about-ce-mark-certification/?$ /ce-certification/
+  RedirectMatch 301 ^/ce-mark-ce-certification-industrial-trucks/?$ /machinery/
+  RedirectMatch 301 ^/ce-mark-ce-certification-household-appliances/?$ /ce-certification/
+  RedirectMatch 301 ^/ce-mark-ce-certificate-aircraft-ground-support-equipment/?$ /ce-certification/
+  RedirectMatch 301 ^/ce-mark-ce-certification-electric-motor-operated-hand-held-tools/?$ /ce-certification/
+
+  # ── Short URLs → Electrical Safety Audit (canonical: /electrical-safety-audit/) ──
+  RedirectMatch 301 ^/electrical-audit/?$ /electrical-safety-audit/
+  RedirectMatch 301 ^/electrical-safety/?$ /electrical-safety-audit/
+
+  # ── Short URLs → Energy Audit (canonical: /energy-audit/)
+  # After FileZilla upload, visitors can use any of these; they 301 to /energy-audit/
+  RedirectMatch 301 ^/energy-audit-services/?$ /energy-audit/
+  RedirectMatch 301 ^/industrial-energy-audit/?$ /energy-audit/
+  RedirectMatch 301 ^/ea/?$ /energy-audit/
+  RedirectMatch 301 ^/energy/?$ /energy-audit/
+  RedirectMatch 301 ^/energy-services/?$ /energy-audit/
+
+  # ── Short URLs → Water Audit (canonical: /water-audit/)
+  # After FileZilla upload, visitors can use any of these; they 301 to /water-audit/
+  RedirectMatch 301 ^/water-audit-services/?$ /water-audit/
+  RedirectMatch 301 ^/industrial-water-audit/?$ /water-audit/
+  RedirectMatch 301 ^/wa/?$ /water-audit/
+  RedirectMatch 301 ^/water/?$ /water-audit/
+  RedirectMatch 301 ^/water-services/?$ /water-audit/
+
+  # ── Redirect to /contact/ (no dedicated page; payment / generic enquiries) ──
+  RedirectMatch 301 ^/payment/?$ /contact/
+  RedirectMatch 301 ^/slcp-and-sedex/?$ /contact/
+  RedirectMatch 301 ^/certification-services-in-india/?$ /contact/
+  RedirectMatch 301 ^/food-safety-internship-program/?$ /contact/
+
+  # ── Canonical aliases for newer CE service pages ──
+  RedirectMatch 301 ^/medical-device/?$ /medical-devices/
+  RedirectMatch 301 ^/medical-devices-certification/?$ /medical-devices/
+  RedirectMatch 301 ^/eu-mdr/?$ /medical-devices/
+  RedirectMatch 301 ^/electrical-electronics-products/?$ /electrical-electronic-products/
+  RedirectMatch 301 ^/electronic-products-ce/?$ /electrical-electronic-products/
+  RedirectMatch 301 ^/electrical-electronic-product/?$ /electrical-electronic-products/
+</IfModule>
+
+# ── Performance: compression ──────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ── Performance: browser caching ──────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML should refresh relatively quickly after deployments.
+  ExpiresByType text/html "access plus 10 minutes"
+
+  # Long cache for static assets.
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Immutable for versioned/static assets.
+  <FilesMatch "\.(?:js|css|png|jpg|jpeg|gif|webp|avif|svg|woff|woff2|mp4|webm)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML gets short cache + revalidation.
+  <FilesMatch "\.(?:html)$">
+    Header set Cache-Control "public, max-age=600, must-revalidate"
+  </FilesMatch>
+
+  # Better seeking/start behavior for videos.
+  <FilesMatch "\.(?:mp4|webm)$">
+    Header set Accept-Ranges "bytes"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Never rewrite Next.js build assets. If these are missing on the server,
+  # rewriting them to HTML causes "client-side exception" (HTML served as JS/CSS).
+  RewriteRule ^_next/ - [L]
+
+  # Never rewrite common static asset extensions.
+  RewriteRule \.(?:js|css|map|json|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|eot|txt|xml)$ - [L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Next.js static export with trailingSlash: true → each route is folder + index.html
+  # (Covers /slug/, /slug, and nested paths if DirectoryIndex is not applied.)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/?$ $1/index.html [L]
+
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+  RewriteRule ^ /%1.html [L]
+
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+  RewriteRule ^ %{REQUEST_URI}.html [L]
+</IfModule>
